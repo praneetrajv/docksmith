@@ -1,5 +1,7 @@
 
 import argparse
+import sys
+from images import list_images, remove_image
 
 def main():
     parser = argparse.ArgumentParser(prog="docksmith")
@@ -21,7 +23,20 @@ def main():
 
     args = parser.parse_args()
 
-    print(f"{args.command}: not implemented yet", vars(args))
+        # 5. Do something based on the command
+    if args.command == "images":
+        print(f"{'TAG':<20} LAYERS")
+        for img in list_images():
+            print(f"{img['tag']:<20} {len(img['layers'])}")
+    elif args.command == "rmi":
+        try:
+            remove_image(args.image)
+            print(f"removed {args.image}")
+        except (FileNotFoundError, ValueError) as e:
+            print(f"error: {e}", file=sys.stderr)
+            sys.exit(1)
+    else:
+        print(f"{args.command}: not implemented yet", vars(args))
 
 
 if __name__ == "__main__":
